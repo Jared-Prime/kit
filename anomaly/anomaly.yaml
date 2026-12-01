@@ -13,7 +13,7 @@ provides:
   - curl@8
   - git@2
   - jq@1
-  - node@26.13
+  - node@26.14
   - pnpm@12.25.1
   - prek@0.6.0
   - ripgrep@15
