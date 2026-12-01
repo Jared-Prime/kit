@@ -4,7 +4,7 @@ FROM dhi.io/alpine-base:3.24-alpine3.24-dev@sha256:277e0dea34591ee4bda601ccd82fe
 RUN addgroup -g 1000 sandbox  && \
     adduser -D -u 1000 -G sandbox -h /home/agent -s /usr/bin/bash agent
 
-FROM dhi.io/bash:5-alpine@sha256:1dc55e3d4c8b09a3c6c42801e2cb1b6440296104083536c681d8660c551682d1 AS bash
+FROM dhi.io/bash:5-alpine@sha256:c383eb768e60549fc80ea6f949d2835dc0b488a884e393be63a4749c66aa17ad AS bash
 
 FROM dhi.io/curl:8-alpine@sha256:974553caf2b1e1e4e90de8fe6e8e1e397c6e5a4fc958a49ba501249fdaf785cb AS curl
 
