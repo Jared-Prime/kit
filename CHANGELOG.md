@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.4.0](https://github.com/Jared-Prime/kit/compare/v3.3.0...v3.4.0) (2026-12-01)
+
+
+### Features
+
+* add cucumber skill ([#201](https://github.com/Jared-Prime/kit/issues/201)) ([724a147](https://github.com/Jared-Prime/kit/commit/724a147ab0f6eed1cb8551c54d1126590df99943))
+
 ## [3.3.0](https://github.com/Jared-Prime/kit/compare/v3.2.0...v3.3.0) (2026-11-10)
 
 
