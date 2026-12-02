@@ -37,7 +37,7 @@ RUN case "${TARGETARCH}" in \
     tar -xzf /tmp/cbm.tar.gz -C /tmp/cbm codebase-memory-mcp LICENSE THIRD_PARTY_NOTICES.md && \
     /tmp/cbm/codebase-memory-mcp --version | grep -q "${CBM_VERSION}"
 
-FROM dhi.io/node:26-alpine-dev@sha256:1246202f6b3c4825b480f8978be89789f554129e59f96a3197715923fb57b821 AS node
+FROM dhi.io/node:26-alpine-dev@sha256:51010031c9526a10022806ec5813ff626a81f658fcfba88e554376211df791f0 AS node
 
 ARG NODE_VERSION=26.13
 ARG PNPM_VERSION=12.25.1
