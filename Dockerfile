@@ -56,7 +56,7 @@ RUN npx --yes "get-pnpm@latest" "${PNPM_VERSION}" \
 RUN pnpm add -g "typescript@${TYPESCRIPT_VERSION}" \
  && tsc --version | grep -q "Version ${TYPESCRIPT_VERSION}$"
 
-FROM ghcr.io/astral-sh/uv:0.13.10-alpine@sha256:a043a56ce23ba1e19f6827df172ac3f36432cb666f75c10945f9154606799ee0 AS uv
+FROM ghcr.io/astral-sh/uv:0.13.13-alpine@sha256:d5f4719a244ddd549bc32a652ccbece5bb7773507e2d140a1f77092609326dbb AS uv
 
 ARG PYTHON_VERSION=3.15
 
