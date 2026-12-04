@@ -8,7 +8,7 @@ FROM dhi.io/bash:5-alpine@sha256:c383eb768e60549fc80ea6f949d2835dc0b488a884e393b
 
 FROM dhi.io/curl:8-alpine@sha256:974553caf2b1e1e4e90de8fe6e8e1e397c6e5a4fc958a49ba501249fdaf785cb AS curl
 
-FROM dhi.io/git:2-alpine@sha256:4b8028d5a4dbd0e6ae5208c10f262f06223da4dd6775565ab573da129c34a7dc AS git
+FROM dhi.io/git:2-alpine@sha256:781d85ad0bbe79b7519ccdb5d7ca4b2909544bd09acbac728f3105ec8fe7a964 AS git
 
 FROM ghcr.io/j178/prek:0.6.0-alpine3.24@sha256:46f801d28c5940339b383b5c77967e6f67188dde020a958a55e48fa93ab4b5eb AS prek
 
