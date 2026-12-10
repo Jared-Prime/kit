@@ -10,7 +10,7 @@ FROM dhi.io/curl:8-alpine@sha256:974553caf2b1e1e4e90de8fe6e8e1e397c6e5a4fc958a49
 
 FROM dhi.io/git:2-alpine@sha256:4b8028d5a4dbd0e6ae5208c10f262f06223da4dd6775565ab573da129c34a7dc AS git
 
-FROM ghcr.io/j178/prek:0.6.0-alpine3.24@sha256:46f801d28c5940339b383b5c77967e6f67188dde020a958a55e48fa93ab4b5eb AS prek
+FROM ghcr.io/j178/prek:0.6.1-alpine3.24@sha256:22c116b79d0741954e56fa0324af6cc3bccf28b086987dfbe8d14936ad3f7f8d AS prek
 
 FROM sandbox AS jq
 
@@ -111,7 +111,7 @@ ARG CURL_VERSION=8.23.0
 ARG JQ_VERSION=1.8.2
 ARG RG_VERSION=15.1.0
 ARG GIT_VERSION=2.55.0
-ARG PREK_VERSION=0.6.0
+ARG PREK_VERSION=0.6.1
 ARG CODEBASE_MEMORY_MCP_VERSION=0.12.1
 
 RUN bash --version | grep -q "GNU bash, version ${BASH_VERSION}" && \
