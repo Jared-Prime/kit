@@ -6,7 +6,7 @@ RUN addgroup -g 1000 sandbox  && \
 
 FROM dhi.io/bash:5-alpine@sha256:899f009dcdaaa18d10eaf3248d84be1b5e187d060b6925adfabf8aa537bb0b98 AS bash
 
-FROM dhi.io/curl:8-alpine@sha256:974553caf2b1e1e4e90de8fe6e8e1e397c6e5a4fc958a49ba501249fdaf785cb AS curl
+FROM dhi.io/curl:8-alpine@sha256:2586d64f217ea360b2ef9ee54b274f9f07079f2aaa4d6c4f8b58aa8d040cd352 AS curl
 
 FROM dhi.io/git:2-alpine@sha256:4b8028d5a4dbd0e6ae5208c10f262f06223da4dd6775565ab573da129c34a7dc AS git
 
