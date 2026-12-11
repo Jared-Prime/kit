@@ -22,7 +22,7 @@ RUN apk add --no-cache ripgrep
 
 FROM sandbox AS memory
 
-ARG CBM_VERSION=0.12.1
+ARG CBM_VERSION=0.13.0
 ARG TARGETARCH
 
 RUN apk add --no-cache cosign
@@ -118,7 +118,7 @@ ARG JQ_VERSION=1.8.2
 ARG RG_VERSION=15.1.0
 ARG GIT_VERSION=2.55.0
 ARG PREK_VERSION=0.6.1
-ARG CODEBASE_MEMORY_MCP_VERSION=0.12.1
+ARG CODEBASE_MEMORY_MCP_VERSION=0.13.0
 
 RUN bash --version | grep -q "GNU bash, version ${BASH_VERSION}" && \
     curl --version | grep -q "curl ${CURL_VERSION}" && \

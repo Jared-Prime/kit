@@ -9,7 +9,7 @@ kind: workload
 provides:
   - opencode@2.5.1
   - bash@5
-  - codebase-memory-mcp@0.12.1
+  - codebase-memory-mcp@0.13.0
   - curl@8
   - git@2
   - jq@1
