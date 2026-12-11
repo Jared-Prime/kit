@@ -25,16 +25,22 @@ FROM sandbox AS memory
 ARG CBM_VERSION=0.12.1
 ARG TARGETARCH
 
-RUN case "${TARGETARCH}" in \
-      amd64) sha256=8c3d0341064301e78ecc84cf7348d4e2c6562a0f57448243ea560aaa34de36c1 ;; \
-      arm64) sha256=ed0f1f548cd79b121c401c2e9f7841c189a001af26d3768368088c24f6a53533 ;; \
-      *) echo "unsupported architecture: ${TARGETARCH}" >&2; exit 1 ;; \
-    esac && \
-    wget -q -O /tmp/cbm.tar.gz \
-      "https://github.com/DeusData/codebase-memory-mcp/releases/download/v${CBM_VERSION}/codebase-memory-mcp-linux-${TARGETARCH}-portable.tar.gz" && \
-    echo "${sha256}  /tmp/cbm.tar.gz" | sha256sum -c - && \
-    mkdir /tmp/cbm && \
-    tar -xzf /tmp/cbm.tar.gz -C /tmp/cbm codebase-memory-mcp LICENSE THIRD_PARTY_NOTICES.md && \
+RUN apk add --no-cache cosign
+
+# The release signs checksums.txt keylessly (Sigstore) from its release workflow:
+# verify that signature, then verify the tarball against the signed checksums.
+RUN case "${TARGETARCH}" in amd64|arm64) ;; *) echo "unsupported architecture: ${TARGETARCH}" >&2; exit 1 ;; esac && \
+    base="https://github.com/DeusData/codebase-memory-mcp/releases/download/v${CBM_VERSION}" && \
+    asset="codebase-memory-mcp-linux-${TARGETARCH}-portable.tar.gz" && \
+    mkdir /tmp/dl /tmp/cbm && \
+    wget -q -P /tmp/dl "${base}/checksums.txt" "${base}/checksums.txt.bundle" "${base}/${asset}" && \
+    cosign verify-blob \
+      --bundle /tmp/dl/checksums.txt.bundle \
+      --certificate-identity "https://github.com/DeusData/codebase-memory-mcp/.github/workflows/release.yml@refs/heads/main" \
+      --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
+      /tmp/dl/checksums.txt && \
+    (cd /tmp/dl && grep "  ${asset}\$" checksums.txt | sha256sum -c -) && \
+    tar -xzf "/tmp/dl/${asset}" -C /tmp/cbm codebase-memory-mcp LICENSE THIRD_PARTY_NOTICES.md && \
     /tmp/cbm/codebase-memory-mcp --version | grep -q "${CBM_VERSION}"
 
 FROM dhi.io/node:26-alpine-dev@sha256:1246202f6b3c4825b480f8978be89789f554129e59f96a3197715923fb57b821 AS node

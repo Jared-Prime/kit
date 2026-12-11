@@ -10,3 +10,5 @@ cache
 # Playwright CLI output (may contain credentials)
 .playwright-cli/
 .playwright
+.DS_Store
+docs/plans/

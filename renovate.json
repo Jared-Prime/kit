@@ -16,6 +16,18 @@
       "datasourceTemplate": "node-version"
     },
     {
+      "description": "git: Dockerfile sanity-check ARG (the provides pin is major-only)",
+      "customType": "regex",
+      "managerFilePatterns": ["/^Dockerfile$/"],
+      "matchStrings": [
+        "ARG GIT_VERSION=(?<currentValue>\\d+\\.\\d+\\.\\d+)"
+      ],
+      "depNameTemplate": "git",
+      "packageNameTemplate": "git/git",
+      "datasourceTemplate": "github-tags",
+      "extractVersionTemplate": "^v(?<version>\\d+\\.\\d+\\.\\d+)$"
+    },
+    {
       "description": "pnpm: Dockerfile ARG and provides pin",
       "customType": "regex",
       "managerFilePatterns": ["/^Dockerfile$/", "/^(anomaly|anthropic|openai)\\/[^/]+\\.yaml$/"],
@@ -124,6 +136,16 @@
     }
   ],
   "packageRules": [
+    {
+      "description": "Update the node image digest together with the NODE_VERSION claims, which the build verifies against the image",
+      "matchDepNames": ["node", "dhi.io/node"],
+      "groupName": "node"
+    },
+    {
+      "description": "Update the git image digest together with GIT_VERSION, which the build verifies against the image",
+      "matchDepNames": ["git", "dhi.io/git"],
+      "groupName": "git"
+    },
     {
       "description": "Update the uv image tag together with the uv provides pin",
       "matchDepNames": ["uv", "ghcr.io/astral-sh/uv"],
