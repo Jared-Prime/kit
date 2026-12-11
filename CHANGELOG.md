@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.4.1](https://github.com/Jared-Prime/kit/compare/v3.4.0...v3.4.1) (2026-12-11)
+
+
+### Bug Fixes
+
+* **renovate:** group dependent updates and verify cbm with cosign ([#229](https://github.com/Jared-Prime/kit/issues/229)) ([76e3918](https://github.com/Jared-Prime/kit/commit/76e391862419e53768dd33861c0c1e95993d3e8f))
+
 ## [3.4.0](https://github.com/Jared-Prime/kit/compare/v3.3.0...v3.4.0) (2026-12-11)
 
 
