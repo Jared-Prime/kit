@@ -43,7 +43,7 @@ RUN case "${TARGETARCH}" in amd64|arm64) ;; *) echo "unsupported architecture: $
     tar -xzf "/tmp/dl/${asset}" -C /tmp/cbm codebase-memory-mcp LICENSE THIRD_PARTY_NOTICES.md && \
     /tmp/cbm/codebase-memory-mcp --version | grep -q "${CBM_VERSION}"
 
-FROM dhi.io/node:26-alpine-dev@sha256:61a7547b392a0961c8094f23a909e75dccb670fc06bd5e01a5887c3c36a32c78 AS node
+FROM dhi.io/node:26-alpine-dev@sha256:3257a5238babaf37ff7e84daf770d77ce6f0a29106fbc48a44a263ebf6685f70 AS node
 
 ARG NODE_VERSION=26.15
 ARG PNPM_VERSION=12.29.0
