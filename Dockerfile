@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-FROM dhi.io/alpine-base:3.24-alpine3.24-dev@sha256:bddc9927bca43868e2e22f8e459f98d8bd3bd5ba8320d2975681f17985efaa9a AS sandbox
+FROM dhi.io/alpine-base:3.24-alpine3.24-dev@sha256:365f091b7e35dbbb30e9c4c4c88a19994ad1d35a6235442053bb765aa343d5a7 AS sandbox
 
 RUN addgroup -g 1000 sandbox  && \
     adduser -D -u 1000 -G sandbox -h /home/agent -s /usr/bin/bash agent
